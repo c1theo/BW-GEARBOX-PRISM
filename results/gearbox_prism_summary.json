@@ -1,0 +1,1531 @@
+{
+  "benchmark": "Dual Official Southeast University (SEU) Gearbox & Bearing Cross-Operating-Condition Zero-Label Transfer + Severe Sensor Stress Suite (20 Official DDS CSVs, 10,000 Unseen-Regime Evals/Model)",
+  "protocol": {
+    "gear_classes": [
+      "Health",
+      "Chipped",
+      "Miss",
+      "Root",
+      "Surface"
+    ],
+    "bearing_classes": [
+      "health",
+      "ball",
+      "comb",
+      "inner",
+      "outer"
+    ],
+    "regimes": [
+      "20Hz-0V (1,200 RPM, 0 Nm)",
+      "30Hz-2V (1,800 RPM, 7.32 Nm)"
+    ],
+    "windows_per_suite": 2500,
+    "total_unseen_evals_per_model": 10000,
+    "raw_feat_dim": 88,
+    "order_phys_feat_dim": 396,
+    "inner_folds": 3,
+    "inner_embargo": 5,
+    "stress_snr_db": 0.0,
+    "stress_dropout_p": 0.2,
+    "domain_alignment": "Zero-label Unsupervised Target-Stream Feature Alignment (UDA-Z) + Adaptive Batch Normalization (AdaBN); ZERO target labels ever used",
+    "device": "cuda",
+    "runtime_seconds": 1996.9363832473755
+  },
+  "gearbox": {
+    "models": {
+      "logreg_raw": {
+        "display": "LogReg-Raw",
+        "clean_mf1": 0.20769838317273628,
+        "clean_acc": 0.25,
+        "clean_bacc": 0.25,
+        "clean_ll": 10.248077343263105,
+        "clean_ece": 0.6904257147515416,
+        "stress_mf1": 0.14748780753780333,
+        "stress_acc": 0.2256,
+        "stress_bacc": 0.22560000000000002,
+        "stress_ll": 9.964498822339243,
+        "stress_ece": 0.7171812794559056,
+        "combined_mf1": 0.1775930953552698,
+        "combined_ll": 10.106288082801175,
+        "combined_ece": 0.7038034971037236,
+        "directions": {
+          "20_to_30": {
+            "clean_mf1": 0.1854523804415456,
+            "stress_mf1": 0.09755271528314008,
+            "clean_ll": 9.918025004791357,
+            "stress_ll": 11.669249612723913
+          },
+          "30_to_20": {
+            "clean_mf1": 0.07987220447284346,
+            "stress_mf1": 0.18281154071854994,
+            "clean_ll": 10.57812968173485,
+            "stress_ll": 8.259748031954574
+          }
+        },
+        "lac90_clean": {
+          "cov": 0.2572,
+          "set_size": 1.0215999999999998,
+          "singleton_rate": 0.9783999999999999
+        },
+        "lac95_clean": {
+          "cov": 0.30000000000000004,
+          "set_size": 1.1692,
+          "singleton_rate": 0.8308
+        },
+        "lac90_stress": {
+          "cov": 0.6332,
+          "set_size": 2.9832,
+          "singleton_rate": 0.2768
+        },
+        "lac95_stress": {
+          "cov": 0.6772,
+          "set_size": 3.2664,
+          "singleton_rate": 0.2416
+        }
+      },
+      "lgb_raw": {
+        "display": "LightGBM-Raw",
+        "clean_mf1": 0.11949542173532124,
+        "clean_acc": 0.1008,
+        "clean_bacc": 0.1008,
+        "clean_ll": 5.763042860616205,
+        "clean_ece": 0.7267453790954149,
+        "stress_mf1": 0.23147452459852888,
+        "stress_acc": 0.2816,
+        "stress_bacc": 0.28159999999999996,
+        "stress_ll": 4.979443475323307,
+        "stress_ece": 0.5342984539076372,
+        "combined_mf1": 0.17548497316692507,
+        "combined_ll": 5.371243167969756,
+        "combined_ece": 0.6305219165015261,
+        "directions": {
+          "20_to_30": {
+            "clean_mf1": 0.16863406408094433,
+            "stress_mf1": 0.15261153409919187,
+            "clean_ll": 6.056273870516078,
+            "stress_ll": 6.250763507485365
+          },
+          "30_to_20": {
+            "clean_mf1": 0.0011976047904191617,
+            "stress_mf1": 0.3194576719078516,
+            "clean_ll": 5.469811850716335,
+            "stress_ll": 3.7081234431612495
+          }
+        },
+        "lac90_clean": {
+          "cov": 0.1008,
+          "set_size": 1.0472000000000001,
+          "singleton_rate": 0.9528
+        },
+        "lac95_clean": {
+          "cov": 0.1008,
+          "set_size": 1.1019999999999999,
+          "singleton_rate": 0.898
+        },
+        "lac90_stress": {
+          "cov": 0.5232,
+          "set_size": 2.452,
+          "singleton_rate": 0.2912
+        },
+        "lac95_stress": {
+          "cov": 0.6248,
+          "set_size": 2.9696,
+          "singleton_rate": 0.2888
+        }
+      },
+      "xgb_raw": {
+        "display": "XGBoost-Raw",
+        "clean_mf1": 0.11792174934489925,
+        "clean_acc": 0.124,
+        "clean_bacc": 0.124,
+        "clean_ll": 4.373434247055473,
+        "clean_ece": 0.6940073390126229,
+        "stress_mf1": 0.20725383110691512,
+        "stress_acc": 0.2696,
+        "stress_bacc": 0.2696,
+        "stress_ll": 4.200276607150226,
+        "stress_ece": 0.5650601458787918,
+        "combined_mf1": 0.1625877902259072,
+        "combined_ll": 4.286855427102849,
+        "combined_ece": 0.6295337424457074,
+        "directions": {
+          "20_to_30": {
+            "clean_mf1": 0.12585106382978722,
+            "stress_mf1": 0.11076711429725364,
+            "clean_ll": 4.530996076084086,
+            "stress_ll": 5.299325335016038
+          },
+          "30_to_20": {
+            "clean_mf1": 0.028855721393034828,
+            "stress_mf1": 0.29982828326998767,
+            "clean_ll": 4.2158724180268585,
+            "stress_ll": 3.1012278792844143
+          }
+        },
+        "lac90_clean": {
+          "cov": 0.124,
+          "set_size": 1.0455999999999999,
+          "singleton_rate": 0.9544
+        },
+        "lac95_clean": {
+          "cov": 0.12840000000000001,
+          "set_size": 1.0812,
+          "singleton_rate": 0.9188000000000001
+        },
+        "lac90_stress": {
+          "cov": 0.5928,
+          "set_size": 3.0684,
+          "singleton_rate": 0.0908
+        },
+        "lac95_stress": {
+          "cov": 0.6712,
+          "set_size": 3.4307999999999996,
+          "singleton_rate": 0.0464
+        }
+      },
+      "cb_raw": {
+        "display": "CatBoost-Raw",
+        "clean_mf1": 0.17997635501077808,
+        "clean_acc": 0.2916,
+        "clean_bacc": 0.29159999999999997,
+        "clean_ll": 3.108897212833722,
+        "clean_ece": 0.5207022451390244,
+        "stress_mf1": 0.14157163366506942,
+        "stress_acc": 0.2012,
+        "stress_bacc": 0.20120000000000005,
+        "stress_ll": 2.266268919970056,
+        "stress_ece": 0.43092260065437693,
+        "combined_mf1": 0.16077399433792375,
+        "combined_ll": 2.687583066401889,
+        "combined_ece": 0.47581242289670067,
+        "directions": {
+          "20_to_30": {
+            "clean_mf1": 0.06666666666666667,
+            "stress_mf1": 0.10708360833699457,
+            "clean_ll": 3.370682249276583,
+            "stress_ll": 2.5417470947280227
+          },
+          "30_to_20": {
+            "clean_mf1": 0.30032964231481174,
+            "stress_mf1": 0.17500389097158497,
+            "clean_ll": 2.8471121763908602,
+            "stress_ll": 1.990790745212089
+          }
+        },
+        "lac90_clean": {
+          "cov": 0.29159999999999997,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac95_clean": {
+          "cov": 0.29159999999999997,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac90_stress": {
+          "cov": 0.7576,
+          "set_size": 3.4604,
+          "singleton_rate": 0.12
+        },
+        "lac95_stress": {
+          "cov": 0.8164,
+          "set_size": 3.8015999999999996,
+          "singleton_rate": 0.0988
+        }
+      },
+      "vanilla_cnn": {
+        "display": "Vanilla-1D-CNN",
+        "clean_mf1": 0.1380452956376349,
+        "clean_acc": 0.1788,
+        "clean_bacc": 0.17880000000000001,
+        "clean_ll": 3.565890165917587,
+        "clean_ece": 0.6712476079344749,
+        "stress_mf1": 0.1213159088478289,
+        "stress_acc": 0.1892,
+        "stress_bacc": 0.1892,
+        "stress_ll": 5.195540323479557,
+        "stress_ece": 0.6490785469532012,
+        "combined_mf1": 0.1296806022427319,
+        "combined_ll": 4.380715244698572,
+        "combined_ece": 0.6601630774438381,
+        "directions": {
+          "20_to_30": {
+            "clean_mf1": 0.15345987920621224,
+            "stress_mf1": 0.09674280935844999,
+            "clean_ll": 3.171829838686144,
+            "stress_ll": 5.7051086691069175
+          },
+          "30_to_20": {
+            "clean_mf1": 0.10256410256410256,
+            "stress_mf1": 0.18174157333549085,
+            "clean_ll": 3.959950493149031,
+            "stress_ll": 4.685971977852198
+          }
+        },
+        "lac90_clean": {
+          "cov": 0.17880000000000001,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac95_clean": {
+          "cov": 0.2376,
+          "set_size": 1.3308,
+          "singleton_rate": 0.7196
+        },
+        "lac90_stress": {
+          "cov": 0.778,
+          "set_size": 3.8424,
+          "singleton_rate": 0.0384
+        },
+        "lac95_stress": {
+          "cov": 0.8256,
+          "set_size": 4.0684000000000005,
+          "singleton_rate": 0.0
+        }
+      },
+      "order_se_resnet": {
+        "display": "OrderEnvelope-SE-ResNet",
+        "clean_mf1": 0.36178906584813025,
+        "clean_acc": 0.35,
+        "clean_bacc": 0.35000000000000003,
+        "clean_ll": 2.076674860805864,
+        "clean_ece": 0.38657983516559846,
+        "stress_mf1": 0.2628354917873825,
+        "stress_acc": 0.2568,
+        "stress_bacc": 0.25680000000000003,
+        "stress_ll": 2.695330895078262,
+        "stress_ece": 0.47501239617575436,
+        "combined_mf1": 0.31231227881775636,
+        "combined_ll": 2.386002877942063,
+        "combined_ece": 0.43079611567067644,
+        "directions": {
+          "20_to_30": {
+            "clean_mf1": 0.4852372952285394,
+            "stress_mf1": 0.2974966951160821,
+            "clean_ll": 1.5279641168677263,
+            "stress_ll": 2.2675037881835087
+          },
+          "30_to_20": {
+            "clean_mf1": 0.22537923583143998,
+            "stress_mf1": 0.17761331878159717,
+            "clean_ll": 2.625385604744001,
+            "stress_ll": 3.1231580019730147
+          }
+        },
+        "lac90_clean": {
+          "cov": 0.35,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac95_clean": {
+          "cov": 0.35,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac90_stress": {
+          "cov": 0.2988,
+          "set_size": 1.1604,
+          "singleton_rate": 0.8492
+        },
+        "lac95_stress": {
+          "cov": 0.39280000000000004,
+          "set_size": 1.5416,
+          "singleton_rate": 0.5996
+        }
+      },
+      "abl_no_order_phys": {
+        "display": "Ablation (No-OrderPhysics)",
+        "clean_mf1": 0.41364288268157984,
+        "clean_acc": 0.45,
+        "clean_bacc": 0.45,
+        "clean_ll": 3.6130955397254554,
+        "clean_ece": 0.4616163854757252,
+        "stress_mf1": 0.44877784222113215,
+        "stress_acc": 0.4896,
+        "stress_bacc": 0.4896,
+        "stress_ll": 3.3479220961928475,
+        "stress_ece": 0.3824478372261826,
+        "combined_mf1": 0.431210362451356,
+        "combined_ll": 3.4805088179591515,
+        "combined_ece": 0.42203211135095386,
+        "directions": {
+          "20_to_30": {
+            "clean_mf1": 0.3500593978814688,
+            "stress_mf1": 0.410991360423038,
+            "clean_ll": 3.1355672389894567,
+            "stress_ll": 2.676013083946891
+          },
+          "30_to_20": {
+            "clean_mf1": 0.488918654668142,
+            "stress_mf1": 0.47424730766712686,
+            "clean_ll": 4.090623840461455,
+            "stress_ll": 4.0198311084388045
+          }
+        },
+        "lac90_clean": {
+          "cov": 0.44999999999999996,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac95_clean": {
+          "cov": 0.4536,
+          "set_size": 1.0128,
+          "singleton_rate": 0.9872000000000001
+        },
+        "lac90_stress": {
+          "cov": 0.4896,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac95_stress": {
+          "cov": 0.4908,
+          "set_size": 1.0388000000000002,
+          "singleton_rate": 0.9612
+        }
+      },
+      "abl_no_stress_aug": {
+        "display": "Ablation (No-StressAug)",
+        "clean_mf1": 0.6119006251404986,
+        "clean_acc": 0.6596,
+        "clean_bacc": 0.6596,
+        "clean_ll": 1.1147015257774364,
+        "clean_ece": 0.21259230961303555,
+        "stress_mf1": 0.28226319352344487,
+        "stress_acc": 0.2744,
+        "stress_bacc": 0.2744,
+        "stress_ll": 3.2900602144395203,
+        "stress_ece": 0.530419326203498,
+        "combined_mf1": 0.4470819093319717,
+        "combined_ll": 2.2023808701084784,
+        "combined_ece": 0.37150581790826676,
+        "directions": {
+          "20_to_30": {
+            "clean_mf1": 0.5940913230318853,
+            "stress_mf1": 0.2916907320211931,
+            "clean_ll": 1.411414356449496,
+            "stress_ll": 3.307627186152036
+          },
+          "30_to_20": {
+            "clean_mf1": 0.6152857837213841,
+            "stress_mf1": 0.25245676387599236,
+            "clean_ll": 0.8179886951053765,
+            "stress_ll": 3.272493242727004
+          }
+        },
+        "lac90_clean": {
+          "cov": 0.6596,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac95_clean": {
+          "cov": 0.6596,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac90_stress": {
+          "cov": 0.5636,
+          "set_size": 2.1616,
+          "singleton_rate": 0.3128
+        },
+        "lac95_stress": {
+          "cov": 0.7168,
+          "set_size": 2.87,
+          "singleton_rate": 0.1452
+        }
+      },
+      "bw_gearbox_prism": {
+        "display": "BW-GEARBOX-PRISM",
+        "clean_mf1": 0.6313649077442681,
+        "clean_acc": 0.6856,
+        "clean_bacc": 0.6856,
+        "clean_ll": 1.7326709533116214,
+        "clean_ece": 0.24995391885235074,
+        "stress_mf1": 0.5443243211244706,
+        "stress_acc": 0.536,
+        "stress_bacc": 0.5359999999999999,
+        "stress_ll": 2.309024255192616,
+        "stress_ece": 0.33469353410568314,
+        "combined_mf1": 0.5878446144343694,
+        "combined_ll": 2.0208476042521184,
+        "combined_ece": 0.29232372647901694,
+        "directions": {
+          "20_to_30": {
+            "clean_mf1": 0.722169983514507,
+            "stress_mf1": 0.542613697075404,
+            "clean_ll": 1.4679713196325086,
+            "stress_ll": 2.169712513410473
+          },
+          "30_to_20": {
+            "clean_mf1": 0.5235746803733049,
+            "stress_mf1": 0.49686284929449015,
+            "clean_ll": 1.9973705869907343,
+            "stress_ll": 2.448335996974759
+          }
+        },
+        "lac90_clean": {
+          "cov": 0.6856,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac95_clean": {
+          "cov": 0.6856,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac90_stress": {
+          "cov": 0.536,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac95_stress": {
+          "cov": 0.536,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        }
+      }
+    },
+    "paired_wilcoxon": {
+      "logreg_raw": {
+        "clean_nll": {
+          "n": 2500,
+          "wins": 1888,
+          "ties": 69,
+          "losses": 543,
+          "wilcoxon_p": 3.9191016603708506e-281
+        },
+        "stress_nll": {
+          "n": 2500,
+          "wins": 1927,
+          "ties": 0,
+          "losses": 573,
+          "wilcoxon_p": 6.971307919868366e-279
+        },
+        "combined_nll": {
+          "n": 5000,
+          "wins": 3815,
+          "ties": 69,
+          "losses": 1116,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "lgb_raw": {
+        "clean_nll": {
+          "n": 2500,
+          "wins": 2144,
+          "ties": 0,
+          "losses": 356,
+          "wilcoxon_p": 5.422881781624383e-290
+        },
+        "stress_nll": {
+          "n": 2500,
+          "wins": 1850,
+          "ties": 0,
+          "losses": 650,
+          "wilcoxon_p": 1.0957289328645915e-128
+        },
+        "combined_nll": {
+          "n": 5000,
+          "wins": 3994,
+          "ties": 0,
+          "losses": 1006,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "xgb_raw": {
+        "clean_nll": {
+          "n": 2500,
+          "wins": 2128,
+          "ties": 0,
+          "losses": 372,
+          "wilcoxon_p": 1.3542874405204222e-247
+        },
+        "stress_nll": {
+          "n": 2500,
+          "wins": 1815,
+          "ties": 0,
+          "losses": 685,
+          "wilcoxon_p": 6.370332320194536e-96
+        },
+        "combined_nll": {
+          "n": 5000,
+          "wins": 3943,
+          "ties": 0,
+          "losses": 1057,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "cb_raw": {
+        "clean_nll": {
+          "n": 2500,
+          "wins": 1966,
+          "ties": 0,
+          "losses": 534,
+          "wilcoxon_p": 2.360958426699058e-123
+        },
+        "stress_nll": {
+          "n": 2500,
+          "wins": 1603,
+          "ties": 0,
+          "losses": 897,
+          "wilcoxon_p": 1.2055520613528366e-09
+        },
+        "combined_nll": {
+          "n": 5000,
+          "wins": 3569,
+          "ties": 0,
+          "losses": 1431,
+          "wilcoxon_p": 5.2674124888816665e-98
+        }
+      },
+      "vanilla_cnn": {
+        "clean_nll": {
+          "n": 2500,
+          "wins": 1958,
+          "ties": 0,
+          "losses": 542,
+          "wilcoxon_p": 3.374205803074399e-132
+        },
+        "stress_nll": {
+          "n": 2500,
+          "wins": 1793,
+          "ties": 0,
+          "losses": 707,
+          "wilcoxon_p": 3.664832886863059e-123
+        },
+        "combined_nll": {
+          "n": 5000,
+          "wins": 3751,
+          "ties": 0,
+          "losses": 1249,
+          "wilcoxon_p": 4.988546118669381e-253
+        }
+      },
+      "order_se_resnet": {
+        "clean_nll": {
+          "n": 2500,
+          "wins": 1883,
+          "ties": 0,
+          "losses": 617,
+          "wilcoxon_p": 5.205521572167317e-56
+        },
+        "stress_nll": {
+          "n": 2500,
+          "wins": 1678,
+          "ties": 0,
+          "losses": 822,
+          "wilcoxon_p": 3.3952429333258613e-28
+        },
+        "combined_nll": {
+          "n": 5000,
+          "wins": 3561,
+          "ties": 0,
+          "losses": 1439,
+          "wilcoxon_p": 1.953291775854466e-77
+        }
+      },
+      "abl_no_order_phys": {
+        "clean_nll": {
+          "n": 2500,
+          "wins": 1799,
+          "ties": 3,
+          "losses": 698,
+          "wilcoxon_p": 4.0527288714649794e-101
+        },
+        "stress_nll": {
+          "n": 2500,
+          "wins": 1275,
+          "ties": 0,
+          "losses": 1225,
+          "wilcoxon_p": 1.0473960920616568e-15
+        },
+        "combined_nll": {
+          "n": 5000,
+          "wins": 3074,
+          "ties": 3,
+          "losses": 1923,
+          "wilcoxon_p": 3.0864382342903284e-88
+        }
+      },
+      "abl_no_stress_aug": {
+        "clean_nll": {
+          "n": 2500,
+          "wins": 1432,
+          "ties": 1,
+          "losses": 1067,
+          "wilcoxon_p": 0.0008996597751340824
+        },
+        "stress_nll": {
+          "n": 2500,
+          "wins": 1717,
+          "ties": 0,
+          "losses": 783,
+          "wilcoxon_p": 9.091219256778079e-54
+        },
+        "combined_nll": {
+          "n": 5000,
+          "wins": 3149,
+          "ties": 1,
+          "losses": 1850,
+          "wilcoxon_p": 1.103393082804208e-22
+        }
+      }
+    },
+    "elapsed_sec": 891.5048296451569
+  },
+  "bearing": {
+    "models": {
+      "logreg_raw": {
+        "display": "LogReg-Raw",
+        "clean_mf1": 0.41977819242428904,
+        "clean_acc": 0.4448,
+        "clean_bacc": 0.44480000000000003,
+        "clean_ll": 6.633485107131576,
+        "clean_ece": 0.4774993624232385,
+        "stress_mf1": 0.17650843279980463,
+        "stress_acc": 0.2232,
+        "stress_bacc": 0.2232,
+        "stress_ll": 8.903021473315567,
+        "stress_ece": 0.7228639914735459,
+        "combined_mf1": 0.29814331261204685,
+        "combined_ll": 7.768253290223571,
+        "combined_ece": 0.6001816769483922,
+        "directions": {
+          "20_to_30": {
+            "clean_mf1": 0.26840890202234735,
+            "stress_mf1": 0.1346217961612425,
+            "clean_ll": 9.555757843862114,
+            "stress_ll": 10.285851365550489
+          },
+          "30_to_20": {
+            "clean_mf1": 0.40794347619976745,
+            "stress_mf1": 0.1361993642032739,
+            "clean_ll": 3.7112123704010394,
+            "stress_ll": 7.520191581080647
+          }
+        },
+        "lac90_clean": {
+          "cov": 0.44480000000000003,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac95_clean": {
+          "cov": 0.454,
+          "set_size": 1.0091999999999999,
+          "singleton_rate": 0.9908
+        },
+        "lac90_stress": {
+          "cov": 0.5996,
+          "set_size": 2.5172,
+          "singleton_rate": 0.35919999999999996
+        },
+        "lac95_stress": {
+          "cov": 0.6744,
+          "set_size": 2.9324000000000003,
+          "singleton_rate": 0.3296
+        }
+      },
+      "lgb_raw": {
+        "display": "LightGBM-Raw",
+        "clean_mf1": 0.32316096486771734,
+        "clean_acc": 0.4004,
+        "clean_bacc": 0.4004,
+        "clean_ll": 3.126178964041402,
+        "clean_ece": 0.43860881064277324,
+        "stress_mf1": 0.22587704469114417,
+        "stress_acc": 0.252,
+        "stress_bacc": 0.252,
+        "stress_ll": 3.953704858724556,
+        "stress_ece": 0.5958380681877185,
+        "combined_mf1": 0.27451900477943075,
+        "combined_ll": 3.539941911382979,
+        "combined_ece": 0.5172234394152458,
+        "directions": {
+          "20_to_30": {
+            "clean_mf1": 0.4977907622473863,
+            "stress_mf1": 0.2731896505479857,
+            "clean_ll": 2.8925126951851947,
+            "stress_ll": 3.4720014781021025
+          },
+          "30_to_20": {
+            "clean_mf1": 0.08784313725490196,
+            "stress_mf1": 0.16459062199338942,
+            "clean_ll": 3.3598452328976096,
+            "stress_ll": 4.4354082393470105
+          }
+        },
+        "lac90_clean": {
+          "cov": 0.4004,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac95_clean": {
+          "cov": 0.4004,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac90_stress": {
+          "cov": 0.7268,
+          "set_size": 3.0724,
+          "singleton_rate": 0.038799999999999994
+        },
+        "lac95_stress": {
+          "cov": 0.8284,
+          "set_size": 3.6484,
+          "singleton_rate": 0.0012
+        }
+      },
+      "xgb_raw": {
+        "display": "XGBoost-Raw",
+        "clean_mf1": 0.2916638504838175,
+        "clean_acc": 0.3632,
+        "clean_bacc": 0.3632,
+        "clean_ll": 3.166238880452882,
+        "clean_ece": 0.5009658192634583,
+        "stress_mf1": 0.24296953749897043,
+        "stress_acc": 0.2776,
+        "stress_bacc": 0.27759999999999996,
+        "stress_ll": 3.4580908016492815,
+        "stress_ece": 0.5403999592483044,
+        "combined_mf1": 0.26731669399139396,
+        "combined_ll": 3.3121648410510818,
+        "combined_ece": 0.5206828892558814,
+        "directions": {
+          "20_to_30": {
+            "clean_mf1": 0.4536375337958612,
+            "stress_mf1": 0.26579082916889607,
+            "clean_ll": 2.451105662055056,
+            "stress_ll": 2.928304045203233
+          },
+          "30_to_20": {
+            "clean_mf1": 0.08,
+            "stress_mf1": 0.17511541371114328,
+            "clean_ll": 3.8813720988507083,
+            "stress_ll": 3.9878775580953296
+          }
+        },
+        "lac90_clean": {
+          "cov": 0.36319999999999997,
+          "set_size": 1.1032,
+          "singleton_rate": 0.8968
+        },
+        "lac95_clean": {
+          "cov": 0.36319999999999997,
+          "set_size": 1.1032,
+          "singleton_rate": 0.8968
+        },
+        "lac90_stress": {
+          "cov": 0.744,
+          "set_size": 3.1444,
+          "singleton_rate": 0.045599999999999995
+        },
+        "lac95_stress": {
+          "cov": 0.8336,
+          "set_size": 3.6524,
+          "singleton_rate": 0.012
+        }
+      },
+      "cb_raw": {
+        "display": "CatBoost-Raw",
+        "clean_mf1": 0.13109463409146963,
+        "clean_acc": 0.2116,
+        "clean_bacc": 0.2116,
+        "clean_ll": 3.2901297334970137,
+        "clean_ece": 0.6859932388814458,
+        "stress_mf1": 0.2224361509038705,
+        "stress_acc": 0.2752,
+        "stress_bacc": 0.2752,
+        "stress_ll": 1.9113335754929983,
+        "stress_ece": 0.32281696961717593,
+        "combined_mf1": 0.17676539249767007,
+        "combined_ll": 2.600731654495006,
+        "combined_ece": 0.5044051042493108,
+        "directions": {
+          "20_to_30": {
+            "clean_mf1": 0.10955802626160731,
+            "stress_mf1": 0.16428845659766217,
+            "clean_ll": 3.2093923783253713,
+            "stress_ll": 2.139504509107998
+          },
+          "30_to_20": {
+            "clean_mf1": 0.08,
+            "stress_mf1": 0.2602068656186122,
+            "clean_ll": 3.3708670886686565,
+            "stress_ll": 1.6831626418779984
+          }
+        },
+        "lac90_clean": {
+          "cov": 0.2116,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac95_clean": {
+          "cov": 0.2116,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac90_stress": {
+          "cov": 0.8632,
+          "set_size": 3.958,
+          "singleton_rate": 0.0232
+        },
+        "lac95_stress": {
+          "cov": 0.9339999999999999,
+          "set_size": 4.3740000000000006,
+          "singleton_rate": 0.0008
+        }
+      },
+      "vanilla_cnn": {
+        "display": "Vanilla-1D-CNN",
+        "clean_mf1": 0.40270911150228095,
+        "clean_acc": 0.4528,
+        "clean_bacc": 0.45280000000000004,
+        "clean_ll": 2.5762313016249516,
+        "clean_ece": 0.400412737929821,
+        "stress_mf1": 0.29214580109820354,
+        "stress_acc": 0.3776,
+        "stress_bacc": 0.3776,
+        "stress_ll": 3.8371552251336647,
+        "stress_ece": 0.43040113837718963,
+        "combined_mf1": 0.34742745630024224,
+        "combined_ll": 3.206693263379308,
+        "combined_ece": 0.4154069381535053,
+        "directions": {
+          "20_to_30": {
+            "clean_mf1": 0.2766139330815428,
+            "stress_mf1": 0.20771706949909546,
+            "clean_ll": 3.627113777705918,
+            "stress_ll": 4.685814919908402
+          },
+          "30_to_20": {
+            "clean_mf1": 0.3959340596614052,
+            "stress_mf1": 0.34041706099532876,
+            "clean_ll": 1.5253488255439858,
+            "stress_ll": 2.9884955303589273
+          }
+        },
+        "lac90_clean": {
+          "cov": 0.65,
+          "set_size": 1.6156,
+          "singleton_rate": 0.38439999999999996
+        },
+        "lac95_clean": {
+          "cov": 0.65,
+          "set_size": 1.9971999999999999,
+          "singleton_rate": 0.0028
+        },
+        "lac90_stress": {
+          "cov": 0.8375999999999999,
+          "set_size": 3.5924,
+          "singleton_rate": 0.1
+        },
+        "lac95_stress": {
+          "cov": 0.9256,
+          "set_size": 4.1332,
+          "singleton_rate": 0.0
+        }
+      },
+      "order_se_resnet": {
+        "display": "OrderEnvelope-SE-ResNet",
+        "clean_mf1": 0.7086041459690964,
+        "clean_acc": 0.7112,
+        "clean_bacc": 0.7112,
+        "clean_ll": 0.9648203503807165,
+        "clean_ece": 0.14963556679079731,
+        "stress_mf1": 0.43834506496554726,
+        "stress_acc": 0.452,
+        "stress_bacc": 0.45199999999999996,
+        "stress_ll": 2.051017481192616,
+        "stress_ece": 0.32805399081801645,
+        "combined_mf1": 0.5734746054673219,
+        "combined_ll": 1.5079189157866661,
+        "combined_ece": 0.23884477880440688,
+        "directions": {
+          "20_to_30": {
+            "clean_mf1": 0.704037458147391,
+            "stress_mf1": 0.5210785019748341,
+            "clean_ll": 0.833148400292738,
+            "stress_ll": 1.6601664207783513
+          },
+          "30_to_20": {
+            "clean_mf1": 0.7027418555986373,
+            "stress_mf1": 0.35201218677216123,
+            "clean_ll": 1.096492300468695,
+            "stress_ll": 2.44186854160688
+          }
+        },
+        "lac90_clean": {
+          "cov": 0.7112,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac95_clean": {
+          "cov": 0.7112,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac90_stress": {
+          "cov": 0.46399999999999997,
+          "set_size": 1.0532,
+          "singleton_rate": 0.9468
+        },
+        "lac95_stress": {
+          "cov": 0.4952,
+          "set_size": 1.1576,
+          "singleton_rate": 0.8424
+        }
+      },
+      "abl_no_order_phys": {
+        "display": "Ablation (No-OrderPhysics)",
+        "clean_mf1": 0.9310513498463384,
+        "clean_acc": 0.9308,
+        "clean_bacc": 0.9308,
+        "clean_ll": 0.4534002864840012,
+        "clean_ece": 0.04745265152289277,
+        "stress_mf1": 0.7300124704382943,
+        "stress_acc": 0.7376,
+        "stress_bacc": 0.7375999999999999,
+        "stress_ll": 0.8711717223069078,
+        "stress_ece": 0.15015644578963647,
+        "combined_mf1": 0.8305319101423163,
+        "combined_ll": 0.6622860043954545,
+        "combined_ece": 0.09880454865626462,
+        "directions": {
+          "20_to_30": {
+            "clean_mf1": 0.9667047442982317,
+            "stress_mf1": 0.8585086380719049,
+            "clean_ll": 0.08394896971382969,
+            "stress_ll": 0.5265984196757101
+          },
+          "30_to_20": {
+            "clean_mf1": 0.8906502850993323,
+            "stress_mf1": 0.5905478909438212,
+            "clean_ll": 0.8228516032541727,
+            "stress_ll": 1.2157450249381059
+          }
+        },
+        "lac90_clean": {
+          "cov": 0.9308,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac95_clean": {
+          "cov": 0.9308,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac90_stress": {
+          "cov": 0.7376,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac95_stress": {
+          "cov": 0.7376,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        }
+      },
+      "abl_no_stress_aug": {
+        "display": "Ablation (No-StressAug)",
+        "clean_mf1": 0.8723783344294533,
+        "clean_acc": 0.8808,
+        "clean_bacc": 0.8808,
+        "clean_ll": 0.7959089450369515,
+        "clean_ece": 0.07075393430051682,
+        "stress_mf1": 0.44048419332750993,
+        "stress_acc": 0.4304,
+        "stress_bacc": 0.43039999999999995,
+        "stress_ll": 2.873259692650932,
+        "stress_ece": 0.3963345427554006,
+        "combined_mf1": 0.6564312638784816,
+        "combined_ll": 1.834584318843942,
+        "combined_ece": 0.2335442385279587,
+        "directions": {
+          "20_to_30": {
+            "clean_mf1": 0.9120516809577885,
+            "stress_mf1": 0.5942867119726141,
+            "clean_ll": 0.20382497140391634,
+            "stress_ll": 1.2096429556995947
+          },
+          "30_to_20": {
+            "clean_mf1": 0.8288806928489025,
+            "stress_mf1": 0.2554031858188982,
+            "clean_ll": 1.3879929186699866,
+            "stress_ll": 4.5368764296022706
+          }
+        },
+        "lac90_clean": {
+          "cov": 0.8808,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac95_clean": {
+          "cov": 0.8808,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac90_stress": {
+          "cov": 0.5924,
+          "set_size": 1.6312,
+          "singleton_rate": 0.5508
+        },
+        "lac95_stress": {
+          "cov": 0.7128,
+          "set_size": 2.238,
+          "singleton_rate": 0.318
+        }
+      },
+      "bw_gearbox_prism": {
+        "display": "BW-GEARBOX-PRISM",
+        "clean_mf1": 0.8888073833583865,
+        "clean_acc": 0.8976,
+        "clean_bacc": 0.8976,
+        "clean_ll": 0.9107037378215848,
+        "clean_ece": 0.08342807010642583,
+        "stress_mf1": 0.8301860525684299,
+        "stress_acc": 0.832,
+        "stress_bacc": 0.8320000000000001,
+        "stress_ll": 0.6217256382748491,
+        "stress_ece": 0.10227748134201284,
+        "combined_mf1": 0.8594967179634082,
+        "combined_ll": 0.7662146880482169,
+        "combined_ece": 0.09285277572421934,
+        "directions": {
+          "20_to_30": {
+            "clean_mf1": 0.9031134314916074,
+            "stress_mf1": 0.9151836155115172,
+            "clean_ll": 0.47438329903033316,
+            "stress_ll": 0.3512502049447721
+          },
+          "30_to_20": {
+            "clean_mf1": 0.8801931541684921,
+            "stress_mf1": 0.7452690978352212,
+            "clean_ll": 1.3470241766128364,
+            "stress_ll": 0.8922010716049262
+          }
+        },
+        "lac90_clean": {
+          "cov": 0.8976,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac95_clean": {
+          "cov": 0.8976,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac90_stress": {
+          "cov": 0.8320000000000001,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        },
+        "lac95_stress": {
+          "cov": 0.8320000000000001,
+          "set_size": 1.0,
+          "singleton_rate": 1.0
+        }
+      }
+    },
+    "paired_wilcoxon": {
+      "logreg_raw": {
+        "clean_nll": {
+          "n": 2500,
+          "wins": 2106,
+          "ties": 15,
+          "losses": 379,
+          "wilcoxon_p": 3.332240346950724e-269
+        },
+        "stress_nll": {
+          "n": 2500,
+          "wins": 2118,
+          "ties": 27,
+          "losses": 355,
+          "wilcoxon_p": 0.0
+        },
+        "combined_nll": {
+          "n": 5000,
+          "wins": 4224,
+          "ties": 42,
+          "losses": 734,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "lgb_raw": {
+        "clean_nll": {
+          "n": 2500,
+          "wins": 2343,
+          "ties": 0,
+          "losses": 157,
+          "wilcoxon_p": 1.7468837645455446e-268
+        },
+        "stress_nll": {
+          "n": 2500,
+          "wins": 2270,
+          "ties": 0,
+          "losses": 230,
+          "wilcoxon_p": 0.0
+        },
+        "combined_nll": {
+          "n": 5000,
+          "wins": 4613,
+          "ties": 0,
+          "losses": 387,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "xgb_raw": {
+        "clean_nll": {
+          "n": 2500,
+          "wins": 2324,
+          "ties": 0,
+          "losses": 176,
+          "wilcoxon_p": 1.797962314019368e-259
+        },
+        "stress_nll": {
+          "n": 2500,
+          "wins": 2277,
+          "ties": 0,
+          "losses": 223,
+          "wilcoxon_p": 0.0
+        },
+        "combined_nll": {
+          "n": 5000,
+          "wins": 4601,
+          "ties": 0,
+          "losses": 399,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "cb_raw": {
+        "clean_nll": {
+          "n": 2500,
+          "wins": 2274,
+          "ties": 0,
+          "losses": 226,
+          "wilcoxon_p": 9.064617727478422e-244
+        },
+        "stress_nll": {
+          "n": 2500,
+          "wins": 2199,
+          "ties": 0,
+          "losses": 301,
+          "wilcoxon_p": 6.176905294339504e-222
+        },
+        "combined_nll": {
+          "n": 5000,
+          "wins": 4473,
+          "ties": 0,
+          "losses": 527,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "vanilla_cnn": {
+        "clean_nll": {
+          "n": 2500,
+          "wins": 2157,
+          "ties": 0,
+          "losses": 343,
+          "wilcoxon_p": 8.69529234620636e-223
+        },
+        "stress_nll": {
+          "n": 2500,
+          "wins": 2087,
+          "ties": 2,
+          "losses": 411,
+          "wilcoxon_p": 1.177809015259695e-263
+        },
+        "combined_nll": {
+          "n": 5000,
+          "wins": 4244,
+          "ties": 2,
+          "losses": 754,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "order_se_resnet": {
+        "clean_nll": {
+          "n": 2500,
+          "wins": 2220,
+          "ties": 0,
+          "losses": 280,
+          "wilcoxon_p": 1.966717545651158e-169
+        },
+        "stress_nll": {
+          "n": 2500,
+          "wins": 2194,
+          "ties": 0,
+          "losses": 306,
+          "wilcoxon_p": 3.2269535868251605e-227
+        },
+        "combined_nll": {
+          "n": 5000,
+          "wins": 4414,
+          "ties": 0,
+          "losses": 586,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "abl_no_order_phys": {
+        "clean_nll": {
+          "n": 2500,
+          "wins": 1203,
+          "ties": 383,
+          "losses": 914,
+          "wilcoxon_p": 0.3575758290057176
+        },
+        "stress_nll": {
+          "n": 2500,
+          "wins": 1477,
+          "ties": 60,
+          "losses": 963,
+          "wilcoxon_p": 3.5973712928860986e-29
+        },
+        "combined_nll": {
+          "n": 5000,
+          "wins": 2680,
+          "ties": 443,
+          "losses": 1877,
+          "wilcoxon_p": 1.9202873750122366e-17
+        }
+      },
+      "abl_no_stress_aug": {
+        "clean_nll": {
+          "n": 2500,
+          "wins": 1793,
+          "ties": 335,
+          "losses": 372,
+          "wilcoxon_p": 3.7365413749705716e-110
+        },
+        "stress_nll": {
+          "n": 2500,
+          "wins": 2266,
+          "ties": 0,
+          "losses": 234,
+          "wilcoxon_p": 2.722394329850914e-289
+        },
+        "combined_nll": {
+          "n": 5000,
+          "wins": 4059,
+          "ties": 335,
+          "losses": 606,
+          "wilcoxon_p": 0.0
+        }
+      }
+    },
+    "elapsed_sec": 1100.802980184555
+  },
+  "combined_2suite": {
+    "models": {
+      "logreg_raw": {
+        "display": "LogReg-Raw",
+        "clean_mf1": 0.31373828779851265,
+        "stress_mf1": 0.161998120168804,
+        "combined_mf1": 0.23786820398365832,
+        "clean_ll": 8.440781225197341,
+        "stress_ll": 9.433760147827405,
+        "combined_ll": 8.937270686512374,
+        "combined_ece": 0.6519925870260579,
+        "lac90_clean_cov": 0.351,
+        "lac90_clean_size": 1.0108,
+        "lac95_clean_cov": 0.377,
+        "lac90_stress_cov": 0.6164000000000001,
+        "lac90_stress_size": 2.7502,
+        "lac90_stress_sing": 0.31799999999999995,
+        "lac95_stress_cov": 0.6758
+      },
+      "lgb_raw": {
+        "display": "LightGBM-Raw",
+        "clean_mf1": 0.2213281933015193,
+        "stress_mf1": 0.2286757846448365,
+        "combined_mf1": 0.2250019889731779,
+        "clean_ll": 4.444610912328804,
+        "stress_ll": 4.466574167023931,
+        "combined_ll": 4.455592539676368,
+        "combined_ece": 0.573872677958386,
+        "lac90_clean_cov": 0.2506,
+        "lac90_clean_size": 1.0236,
+        "lac95_clean_cov": 0.2506,
+        "lac90_stress_cov": 0.625,
+        "lac90_stress_size": 2.7622,
+        "lac90_stress_sing": 0.165,
+        "lac95_stress_cov": 0.7266
+      },
+      "xgb_raw": {
+        "display": "XGBoost-Raw",
+        "clean_mf1": 0.20479279991435836,
+        "stress_mf1": 0.22511168430294276,
+        "combined_mf1": 0.21495224210865058,
+        "clean_ll": 3.7698365637541773,
+        "stress_ll": 3.8291837043997536,
+        "combined_ll": 3.7995101340769653,
+        "combined_ece": 0.5751083158507944,
+        "lac90_clean_cov": 0.24359999999999998,
+        "lac90_clean_size": 1.0743999999999998,
+        "lac95_clean_cov": 0.2458,
+        "lac90_stress_cov": 0.6684,
+        "lac90_stress_size": 3.1064,
+        "lac90_stress_sing": 0.0682,
+        "lac95_stress_cov": 0.7524
+      },
+      "cb_raw": {
+        "display": "CatBoost-Raw",
+        "clean_mf1": 0.15553549455112387,
+        "stress_mf1": 0.18200389228446995,
+        "combined_mf1": 0.1687696934177969,
+        "clean_ll": 3.199513473165368,
+        "stress_ll": 2.088801247731527,
+        "combined_ll": 2.6441573604484474,
+        "combined_ece": 0.49010876357300576,
+        "lac90_clean_cov": 0.2516,
+        "lac90_clean_size": 1.0,
+        "lac95_clean_cov": 0.2516,
+        "lac90_stress_cov": 0.8104,
+        "lac90_stress_size": 3.7092,
+        "lac90_stress_sing": 0.0716,
+        "lac95_stress_cov": 0.8752
+      },
+      "vanilla_cnn": {
+        "display": "Vanilla-1D-CNN",
+        "clean_mf1": 0.2703772035699579,
+        "stress_mf1": 0.20673085497301621,
+        "combined_mf1": 0.23855402927148706,
+        "clean_ll": 3.071060733771269,
+        "stress_ll": 4.516347774306611,
+        "combined_ll": 3.79370425403894,
+        "combined_ece": 0.5377850077986717,
+        "lac90_clean_cov": 0.4144,
+        "lac90_clean_size": 1.3077999999999999,
+        "lac95_clean_cov": 0.44380000000000003,
+        "lac90_stress_cov": 0.8078,
+        "lac90_stress_size": 3.7174,
+        "lac90_stress_sing": 0.0692,
+        "lac95_stress_cov": 0.8755999999999999
+      },
+      "order_se_resnet": {
+        "display": "OrderEnvelope-SE-ResNet",
+        "clean_mf1": 0.5351966059086133,
+        "stress_mf1": 0.3505902783764649,
+        "combined_mf1": 0.4428934421425391,
+        "clean_ll": 1.5207476055932903,
+        "stress_ll": 2.373174188135439,
+        "combined_ll": 1.9469608968643646,
+        "combined_ece": 0.3348204472375417,
+        "lac90_clean_cov": 0.5306,
+        "lac90_clean_size": 1.0,
+        "lac95_clean_cov": 0.5306,
+        "lac90_stress_cov": 0.38139999999999996,
+        "lac90_stress_size": 1.1068,
+        "lac90_stress_sing": 0.8979999999999999,
+        "lac95_stress_cov": 0.444
+      },
+      "abl_no_order_phys": {
+        "display": "Ablation (No-OrderPhysics)",
+        "clean_mf1": 0.6723471162639592,
+        "stress_mf1": 0.5893951563297133,
+        "combined_mf1": 0.6308711362968362,
+        "clean_ll": 2.033247913104728,
+        "stress_ll": 2.1095469092498775,
+        "combined_ll": 2.071397411177303,
+        "combined_ece": 0.26041833000360926,
+        "lac90_clean_cov": 0.6903999999999999,
+        "lac90_clean_size": 1.0,
+        "lac95_clean_cov": 0.6921999999999999,
+        "lac90_stress_cov": 0.6136,
+        "lac90_stress_size": 1.0,
+        "lac90_stress_sing": 1.0,
+        "lac95_stress_cov": 0.6142000000000001
+      },
+      "abl_no_stress_aug": {
+        "display": "Ablation (No-StressAug)",
+        "clean_mf1": 0.742139479784976,
+        "stress_mf1": 0.3613736934254774,
+        "combined_mf1": 0.5517565866052266,
+        "clean_ll": 0.955305235407194,
+        "stress_ll": 3.081659953545226,
+        "combined_ll": 2.01848259447621,
+        "combined_ece": 0.3025250282181127,
+        "lac90_clean_cov": 0.7702,
+        "lac90_clean_size": 1.0,
+        "lac95_clean_cov": 0.7702,
+        "lac90_stress_cov": 0.5780000000000001,
+        "lac90_stress_size": 1.8963999999999999,
+        "lac90_stress_sing": 0.43179999999999996,
+        "lac95_stress_cov": 0.7148
+      },
+      "bw_gearbox_prism": {
+        "display": "BW-GEARBOX-PRISM",
+        "clean_mf1": 0.7600861455513273,
+        "stress_mf1": 0.6872551868464503,
+        "combined_mf1": 0.7236706661988888,
+        "clean_ll": 1.3216873455666032,
+        "stress_ll": 1.4653749467337325,
+        "combined_ll": 1.3935311461501676,
+        "combined_ece": 0.19258825110161815,
+        "lac90_clean_cov": 0.7916,
+        "lac90_clean_size": 1.0,
+        "lac95_clean_cov": 0.7916,
+        "lac90_stress_cov": 0.684,
+        "lac90_stress_size": 1.0,
+        "lac90_stress_sing": 1.0,
+        "lac95_stress_cov": 0.684
+      }
+    },
+    "paired_wilcoxon_10k_nll": {
+      "logreg_raw": {
+        "n": 10000,
+        "wins": 8039,
+        "ties": 111,
+        "losses": 1850,
+        "wilcoxon_p": 0.0
+      },
+      "lgb_raw": {
+        "n": 10000,
+        "wins": 8607,
+        "ties": 0,
+        "losses": 1393,
+        "wilcoxon_p": 0.0
+      },
+      "xgb_raw": {
+        "n": 10000,
+        "wins": 8544,
+        "ties": 0,
+        "losses": 1456,
+        "wilcoxon_p": 0.0
+      },
+      "cb_raw": {
+        "n": 10000,
+        "wins": 8042,
+        "ties": 0,
+        "losses": 1958,
+        "wilcoxon_p": 0.0
+      },
+      "vanilla_cnn": {
+        "n": 10000,
+        "wins": 7995,
+        "ties": 2,
+        "losses": 2003,
+        "wilcoxon_p": 0.0
+      },
+      "order_se_resnet": {
+        "n": 10000,
+        "wins": 7975,
+        "ties": 0,
+        "losses": 2025,
+        "wilcoxon_p": 0.0
+      },
+      "abl_no_order_phys": {
+        "n": 10000,
+        "wins": 5754,
+        "ties": 446,
+        "losses": 3800,
+        "wilcoxon_p": 6.551779788302476e-85
+      },
+      "abl_no_stress_aug": {
+        "n": 10000,
+        "wins": 7208,
+        "ties": 336,
+        "losses": 2456,
+        "wilcoxon_p": 1.26356032827822e-267
+      }
+    }
+  }
+}

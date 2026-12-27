@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use BW-GEARBOX-PRISM in research or industrial deployment, please cite this work."
+title: "BW-GEARBOX-PRISM: Order-Normalized Cyclostationary Physics, Hilbert-Envelope SE-ResNet, and Mondrian Conformal Triage Under Cross-Load Speed Shift and Severe Sensor Stress"
+authors:
+  - family-names: Coleman
+    given-names: Theo
+    affiliation: BespokeWorks AI Ltd, Birmingham, United Kingdom
+date-released: 2026-12-27
+version: "1.0.0"
+license: CC-BY-4.0
+url: "https://bespokeworks.ai"
+repository-code: "https://github.com/c1theo/BW-GEARBOX-PRISM"
